@@ -1,3 +1,4 @@
+import { showcase } from "@/lib/showcase";
 import { useState } from "react";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useForm } from "react-hook-form";
@@ -40,8 +41,20 @@ export const Route = createFileRoute("/checkout")({
       { name: "description", content: "Complete your order from The Bittersweet Co." },
     ],
   }),
-  component: CheckoutPage,
+  component: showcase ? ShowcaseCheckout : CheckoutPage,
 });
+
+function ShowcaseCheckout() {
+  return (
+    <main className="min-h-screen bg-cream text-center text-chocolate py-48 px-6">
+      <h1 className="font-display text-5xl">Bakery preview</h1>
+      <p className="my-6">Ordering is unavailable in this portfolio demo.</p>
+      <a className="underline" href="/menu">
+        Return to the menu
+      </a>
+    </main>
+  );
+}
 
 function CheckoutPage() {
   const [step, setStep] = useState(0);

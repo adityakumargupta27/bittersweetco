@@ -1,3 +1,4 @@
+import { catalog, showcase } from "@/lib/showcase";
 import { useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { AnimatePresence } from "framer-motion";
@@ -31,6 +32,7 @@ export const Route = createFileRoute("/menu")({
     ],
   }),
   loader: async () => {
+    if (showcase) return { products: catalog };
     const products = await getActiveProducts().catch(() => [] as Awaited<ReturnType<typeof getActiveProducts>>);
     return { products };
   },

@@ -1,3 +1,4 @@
+import { catalog, showcase } from "@/lib/showcase";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { motion } from "framer-motion";
 import heroBrownie from "@/assets/hero-brownie.jpg";
@@ -53,6 +54,7 @@ export const Route = createFileRoute("/")(
       ],
     }),
     loader: async () => {
+    if (showcase) return { products: catalog.filter((p) => p.featured), reviews: [] };
       const [products, reviews] = await Promise.all([
         getFeaturedProducts().catch(() => [] as Awaited<ReturnType<typeof getFeaturedProducts>>),
         getApprovedReviews().catch(() => [] as Awaited<ReturnType<typeof getApprovedReviews>>),
